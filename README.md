@@ -1,77 +1,77 @@
 # Face Recognition Attendance
 
-Небольшой учебный проект на Python для распознавания лиц с помощью `face_recognition` и OpenCV.
+A small Python learning project for face recognition using `face_recognition` and OpenCV.
 
-В репозитории есть два сценария:
-- `main.py` - базовая проверка распознавания на двух картинках (сравнение лица Илона Маска с тестовым фото).
-- `AttendanceProject.py` - запуск веб-камеры, распознавание лиц из папки эталонов и запись посещаемости в CSV.
+The repository contains two scenarios:
+- `main.py` - basic face matching check using two images (Elon Musk vs. a test image).
+- `AttendanceProject.py` - webcam-based recognition using reference images and attendance logging to CSV.
 
-## Структура проекта
+## Project Structure
 
-- `AttendanceProject.py` - основной скрипт посещаемости.
-- `main.py` - тестовый скрипт для сравнения лиц на изображениях.
-- `imagesAttendance/` - эталонные изображения людей (имя файла используется как имя человека).
-- `imgBasics/` - изображения для демонстрации в `main.py`.
-- `attendance.csv` - журнал отметок.
+- `AttendanceProject.py` - main attendance script.
+- `main.py` - test script for comparing faces in images.
+- `imagesAttendance/` - reference images of people (filename is used as the person name).
+- `imgBasics/` - demo images used by `main.py`.
+- `attendance.csv` - attendance log file.
 
-## Зависимости
+## Dependencies
 
-Нужен Python 3.9+.
+Python 3.9+ is recommended.
 
-Установите пакеты:
+Install required packages:
 
 ```bash
 pip install face-recognition opencv-python numpy
 ```
 
-Примечание: `face-recognition` зависит от `dlib`. На некоторых системах установка может потребовать дополнительные системные библиотеки и компилятор.
+Note: `face-recognition` depends on `dlib`. On some systems, installing it may require additional system libraries and a C/C++ compiler.
 
-## Как запустить
+## How to Run
 
-### 1) Тест распознавания на изображениях
+### 1) Image-based face recognition test
 
 ```bash
 python main.py
 ```
 
-Скрипт:
-- загружает `imgBasics/elon-musk.jpg` и `imgBasics/test-musk.jpg`;
-- находит лица и кодировки;
-- считает дистанцию между лицами;
-- показывает результат в окнах OpenCV.
+This script:
+- loads `imgBasics/elon-musk.jpg` and `imgBasics/test-musk.jpg`;
+- detects faces and generates encodings;
+- computes face distance;
+- shows the result in OpenCV windows.
 
-### 2) Учёт посещаемости с веб-камеры
+### 2) Webcam attendance tracking
 
 ```bash
 python AttendanceProject.py
 ```
 
-Скрипт:
-- читает все изображения из `imagesAttendance/`;
-- строит face encodings для каждого изображения;
-- запускает камеру и ищет совпадения в реальном времени;
-- при первом распознавании имени пишет запись в CSV в формате `NAME,HH:MM:SS`.
+This script:
+- reads all images from `imagesAttendance/`;
+- generates face encodings for each image;
+- starts the webcam and performs real-time matching;
+- writes a CSV entry in `NAME,HH:MM:SS` format when a person is recognized for the first time.
 
-## Важные замечания по текущему коду
+## Important Notes About Current Code
 
-- В `AttendanceProject.py` файл открывается как `Attendance.csv`, а в репозитории сейчас лежит `attendance.csv`. На системах с чувствительностью к регистру (Linux/macOS) это приведёт к ошибке `FileNotFoundError`.
-- Камера запускается как `cv2.VideoCapture(0, cv2.CAP_DSHOW)`. Флаг `CAP_DSHOW` ориентирован на Windows. На macOS/Linux может понадобиться `cv2.VideoCapture(0)`.
-- В основном цикле нет выхода по клавише; остановка обычно через `Ctrl+C` в терминале.
+- In `AttendanceProject.py`, the file is opened as `Attendance.csv`, but the repository currently contains `attendance.csv`. On case-sensitive systems (Linux/macOS), this can raise `FileNotFoundError`.
+- The camera is initialized as `cv2.VideoCapture(0, cv2.CAP_DSHOW)`. `CAP_DSHOW` is Windows-oriented. On macOS/Linux, `cv2.VideoCapture(0)` may be required.
+- The main loop has no keyboard exit handler; the script is usually stopped with `Ctrl+C` in terminal.
 
-## Формат данных
+## Data Format
 
-CSV содержит строки вида:
+The CSV file contains rows like:
 
 ```text
 Name,Time
 ELON MUSK,20:16:29
 ```
 
-В журнал имя добавляется только один раз за запуск (повторные совпадения того же имени игнорируются).
+Each name is added only once per run (duplicate detections of the same person are ignored).
 
-## Идеи для улучшения
+## Suggested Improvements
 
-- Добавить `requirements.txt`.
-- Исправить несовпадение `Attendance.csv`/`attendance.csv`.
-- Добавить выход по клавише (`q`) и корректное освобождение камеры.
-- Добавить порог confidence для более точной фильтрации совпадений.
+- Add `requirements.txt`.
+- Fix `Attendance.csv`/`attendance.csv` filename mismatch.
+- Add `q` key exit and proper camera resource cleanup.
+- Add a confidence/threshold check for more reliable matching.
